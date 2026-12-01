@@ -59,7 +59,7 @@ input::-ms-reveal,input::-ms-clear{display:none}
 .ctl{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.btn.alt{background:transparent;color:var(--ink);border:2.5px solid var(--ink2)}.btn:disabled{opacity:.45;cursor:default}
 
 html{background:var(--bg);min-height:100%}body{min-height:100vh;min-height:100dvh;text-align:justify;hyphens:auto}
-.note.c{text-align:center}
+.note.c{text-align:center;font-size:11.5px;hyphens:none}
 .err{min-height:0;margin:10px 0 0}.err:empty{display:none}form .btn{margin-top:14px}
 .psec{margin-bottom:14px}.psec h3{font:600 19px Georgia,serif;margin:0 0 6px}.mutedc{color:var(--ink2);margin:0}
 @media(max-width:860px){main{padding-left:calc(46px + env(safe-area-inset-left,0px));padding-right:18px}#pal{left:calc(8px + env(safe-area-inset-left,0px));gap:10px}.pc{width:24px;height:24px;border-width:2px}.pc.on{outline-width:2px;outline-offset:2px}}
@@ -112,7 +112,7 @@ function home(){head('Dissect & Drill','Hi, '+DB.name+'! What do you want to stu
  app.innerHTML='<div class="topbar"><a class="back" href="#progress">My progress</a><span><button class="link" id="nmb">Change name</button> <button class="link" id="lock">Lock</button></span></div><div class="grid">'+SUBJECTS.map(function(s){return s.live?'<a class="dbtn subj" href="#dev"><b>'+s.n+'</b></a>':'<div class="dbtn subj off"><b>'+s.n+'</b><span>Coming soon</span></div>'}).join('')+'</div><p class="note c">'+NOTE+'</p>';
  $('nmb').onclick=function(){location.hash='#name'};$('lock').onclick=function(){S.gate=false;keep();go()}}
 function devMenu(){head('DevPsy Drills','Choose a drill. Every option comes with a rationale, right or wrong.');
- function g(n){return '<div class="grp"><h2>Lecture '+n+'</h2><div class="grid">'+DRILLS.filter(function(d){return d.lec===n}).map(function(d){var a=att('dev',d.id);var dr=draftOf(d);return '<a class="dbtn" href="#drill-'+d.id+'"><b>Drill '+d.id+' - '+esc(d.t)+'</b><span>'+d.q.length+' questions · '+(dr?'In progress ('+dr.ans.filter(Boolean).length+' answered) · ':'')+(a.length?'Best '+best(a)+'% · '+a.length+(a.length>1?' attempts':' attempt'):'Not started')+'</span></a>'}).join('')+'</div></div>'}
+ function g(n){return '<div class="grp"><h2>Week '+n+'</h2><div class="grid">'+DRILLS.filter(function(d){return d.lec===n}).map(function(d){var a=att('dev',d.id);var dr=draftOf(d);return '<a class="dbtn" href="#drill-'+d.id+'"><b>Drill '+d.id+' - '+esc(d.t)+'</b><span>'+d.q.length+' questions · '+(dr?'In progress ('+dr.ans.filter(Boolean).length+' answered) · ':'')+(a.length?'Best '+best(a)+'% · '+a.length+(a.length>1?' attempts':' attempt'):'Not started')+'</span></a>'}).join('')+'</div></div>'}
  app.innerHTML='<div class="topbar"><a class="back" href="#home">← All subjects</a><a class="back" href="#progress">My progress</a></div>'+g(1)+g(2)+g(3)+'<p class="note c">'+NOTE+'</p>'}
 var OPEN={};
 function progress(){head('My progress','Saved on this device and visible only to you.');
